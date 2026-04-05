@@ -4,239 +4,923 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css"
-      rel="stylesheet"
-    />
-
+    <meta name="description" content="عقاري البصرة - المنصة الرائدة للعقارات في البصرة، العراق. اشتري، بع، أو استأجر عقارك بسهولة وأمان." />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <title>website Booking | Pathway</title>
+    <title>عقاري البصرة | المنصة العقارية الأولى في البصرة</title>
   </head>
   <body>
 
-
-
-
-                  <!-- navbar start -->
-    
-    <nav>
-      <div class="nav__logo">BooKing me<span>.</span></div>
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar">
+      <div class="nav__logo">عقاري<span>.</span>بصرة</div>
       <ul class="nav__links">
-        <li class="link"><a href="#">Home</a></li>
-        <li class="link"><a href="#">Destinations</a></li>
-        <li class="link"><a href="#">Pricing</a></li>
-        <li class="link"><a href="#">Reviews</a></li>
+        <li class="link"><a href="#home">الرئيسية</a></li>
+        <li class="link"><a href="#properties">العقارات</a></li>
+        <li class="link"><a href="#services">الخدمات</a></li>
+        <li class="link"><a href="#offices">المكاتب</a></li>
+        <li class="link"><a href="#growth">خطة النمو</a></li>
+        <li class="link"><a href="#contact">تواصل معنا</a></li>
       </ul>
-      <button class="btn">Contact Us</button>
+      <div class="nav__actions">
+        <button class="btn btn--outline" onclick="openModal('loginModal')">تسجيل الدخول</button>
+        <button class="btn" onclick="openModal('registerModal')">انضم الآن</button>
+      </div>
+      <div class="nav__hamburger" onclick="toggleMenu()">
+        <i class="ri-menu-3-line"></i>
+      </div>
     </nav>
 
-
-
-    <!-- end navbar  -->
-
-         <!-- start Header -->
-    <header>
-      <div class="section__container header__container">
-        <div class="header__image">
-          <img src="assets/header-1.jpg" alt="header" />
-          <img src="assets/header-2.jpg" alt="header" />
-        </div>
-        <div class="header__content">
-          <div>
-            <p class="sub__header">Book Now</p>
-            <h1>The Smiling 😊<br />agent for travel</h1>
-            <p class="section__subtitle">
-              Make your travel more enjoyable with us. We are the best travel
-              agency and we are providing the best travel services for our
-              clients.
-            </p>
-            <div class="action__btns">
-              <button class="btn">Plan a Trip</button>
-              <div class="story">
-                <div class="video__image">
-                  <img src="assets/story.jpg" alt="story" />
-                  <span><i class="ri-play-fill"></i></span>
-                </div>
-                <span>Watch our enjoyment</span>
-              </div>
+    <!-- ===== HERO SECTION ===== -->
+    <header id="home">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <div class="hero__badge">🏆 المنصة العقارية الأولى في البصرة</div>
+        <h1>اعثر على عقارك المثالي<br /><span>في قلب البصرة</span></h1>
+        <p class="hero__subtitle">
+          نربط أصحاب العقارات بالمكاتب العقارية ومزودي الخدمات في منصة واحدة موثوقة وذكية.
+          بيع، شراء، إيجار — كل شيء بضغطة واحدة.
+        </p>
+        <div class="hero__search">
+          <div class="search__tabs">
+            <button class="search__tab active" onclick="setTab(this, 'buy')">شراء</button>
+            <button class="search__tab" onclick="setTab(this, 'rent')">إيجار</button>
+            <button class="search__tab" onclick="setTab(this, 'sell')">بيع</button>
+            <button class="search__tab" onclick="setTab(this, 'service')">خدمات</button>
+          </div>
+          <div class="search__bar">
+            <div class="search__field">
+              <i class="ri-map-pin-line"></i>
+              <select>
+                <option>اختر المنطقة</option>
+                <option>العشار</option>
+                <option>الجزائر</option>
+                <option>الأصمعي</option>
+                <option>الحيانية</option>
+                <option>الزبير</option>
+                <option>أبو الخصيب</option>
+                <option>القبلة</option>
+                <option>المعقل</option>
+                <option>الشعيبة</option>
+                <option>الهارثة</option>
+              </select>
             </div>
+            <div class="search__field">
+              <i class="ri-home-4-line"></i>
+              <select>
+                <option>نوع العقار</option>
+                <option>شقة</option>
+                <option>بيت</option>
+                <option>فيلا</option>
+                <option>أرض</option>
+                <option>محل تجاري</option>
+                <option>مستودع</option>
+                <option>مكتب</option>
+              </select>
+            </div>
+            <div class="search__field">
+              <i class="ri-money-dollar-circle-line"></i>
+              <select>
+                <option>نطاق السعر</option>
+                <option>أقل من 50 مليون</option>
+                <option>50 - 100 مليون</option>
+                <option>100 - 250 مليون</option>
+                <option>250 - 500 مليون</option>
+                <option>أكثر من 500 مليون</option>
+              </select>
+            </div>
+            <button class="btn search__btn"><i class="ri-search-line"></i> بحث</button>
+          </div>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__number" data-target="1200">0</span>+
+            <span class="stat__label">عقار مدرج</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__number" data-target="85">0</span>+
+            <span class="stat__label">مكتب عقاري</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__number" data-target="3400">0</span>+
+            <span class="stat__label">عميل راضٍ</span>
+          </div>
+          <div class="stat__divider"></div>
+          <div class="stat">
+            <span class="stat__number" data-target="98">0</span>%
+            <span class="stat__label">نسبة الرضا</span>
           </div>
         </div>
       </div>
     </header>
 
+    <!-- ===== TRUST BADGES ===== -->
+    <section class="trust__section">
+      <div class="section__container trust__container">
+        <div class="trust__item">
+          <i class="ri-shield-check-line"></i>
+          <span>عقارات موثقة ومعتمدة</span>
+        </div>
+        <div class="trust__item">
+          <i class="ri-customer-service-2-line"></i>
+          <span>دعم على مدار الساعة</span>
+        </div>
+        <div class="trust__item">
+          <i class="ri-secure-payment-line"></i>
+          <span>معاملات آمنة ومضمونة</span>
+        </div>
+        <div class="trust__item">
+          <i class="ri-map-2-line"></i>
+          <span>تغطية كاملة لمحافظة البصرة</span>
+        </div>
+        <div class="trust__item">
+          <i class="ri-award-line"></i>
+          <span>أفضل منصة عقارية 2024</span>
+        </div>
+      </div>
+    </section>
 
-
-    <!-- end Header -->
-
-    <section class="section__container destination__container">
+    <!-- ===== FEATURED PROPERTIES ===== -->
+    <section id="properties" class="section__container">
       <div class="section__header">
         <div>
-          <h2 class="section__title">Explore top destinations</h2>
+          <p class="section__tag">🏠 العقارات المميزة</p>
+          <h2 class="section__title">أحدث العقارات في البصرة</h2>
           <p class="section__subtitle">
-            Explore your suitable and dream places around the world. Here you
-            can find your right destination.
+            اكتشف أفضل العقارات المتاحة للبيع والإيجار في مختلف أحياء البصرة
           </p>
         </div>
-        <div class="destination__nav">
-          <span><i class="ri-arrow-left-s-line"></i></span>
-          <span><i class="ri-arrow-right-s-line"></i></span>
+        <div class="section__nav">
+          <button class="filter__btn active" onclick="filterProps(this, 'all')">الكل</button>
+          <button class="filter__btn" onclick="filterProps(this, 'sale')">للبيع</button>
+          <button class="filter__btn" onclick="filterProps(this, 'rent')">للإيجار</button>
+          <button class="filter__btn" onclick="filterProps(this, 'new')">جديد</button>
         </div>
       </div>
-      <div class="destination__grid">
-        <div class="destination__card">
-          <img src="assets/destination-1.jpg" alt="destination" />
-          <div class="destination__details">
-            <p class="destination__title">Banff</p>
-            <p class="destination__subtitle">Canada</p>
+
+      <div class="properties__grid">
+
+        <div class="property__card" data-type="sale">
+          <div class="property__badge sale">للبيع</div>
+          <div class="property__featured">⭐ مميز</div>
+          <div class="property__image">
+            <img src="assets/destination-1.jpg" alt="فيلا فاخرة - العشار" />
+            <div class="property__overlay">
+              <button class="prop__action"><i class="ri-heart-line"></i></button>
+              <button class="prop__action"><i class="ri-share-line"></i></button>
+            </div>
+          </div>
+          <div class="property__details">
+            <div class="property__price">
+              <span class="price__amount">350,000,000</span>
+              <span class="price__currency">د.ع</span>
+            </div>
+            <h3 class="property__title">فيلا فاخرة في العشار</h3>
+            <p class="property__location"><i class="ri-map-pin-2-line"></i> العشار، البصرة</p>
+            <div class="property__specs">
+              <span><i class="ri-hotel-bed-line"></i> 5 غرف</span>
+              <span><i class="ri-drop-line"></i> 3 حمامات</span>
+              <span><i class="ri-ruler-line"></i> 450 م²</span>
+            </div>
+            <div class="property__footer">
+              <div class="agent__info">
+                <div class="agent__avatar">م</div>
+                <span>مكتب المثنى</span>
+              </div>
+              <button class="btn btn--sm">تفاصيل</button>
+            </div>
           </div>
         </div>
-        
-        <div class="destination__card">
-          <img src="assets/destination-2.jpg" alt="destination" />
-          <div class="destination__details">
-            <p class="destination__title">Machu Picchu</p>
-            <p class="destination__subtitle">Peru</p>
+
+        <div class="property__card" data-type="rent">
+          <div class="property__badge rent">للإيجار</div>
+          <div class="property__image">
+            <img src="assets/destination-2.jpg" alt="شقة - الجزائر" />
+            <div class="property__overlay">
+              <button class="prop__action"><i class="ri-heart-line"></i></button>
+              <button class="prop__action"><i class="ri-share-line"></i></button>
+            </div>
+          </div>
+          <div class="property__details">
+            <div class="property__price">
+              <span class="price__amount">1,500,000</span>
+              <span class="price__currency">د.ع / شهر</span>
+            </div>
+            <h3 class="property__title">شقة حديثة في الجزائر</h3>
+            <p class="property__location"><i class="ri-map-pin-2-line"></i> الجزائر، البصرة</p>
+            <div class="property__specs">
+              <span><i class="ri-hotel-bed-line"></i> 3 غرف</span>
+              <span><i class="ri-drop-line"></i> 2 حمامات</span>
+              <span><i class="ri-ruler-line"></i> 180 م²</span>
+            </div>
+            <div class="property__footer">
+              <div class="agent__info">
+                <div class="agent__avatar">ع</div>
+                <span>مكتب العراق</span>
+              </div>
+              <button class="btn btn--sm">تفاصيل</button>
+            </div>
           </div>
         </div>
-        <div class="destination__card">
-          <img src="assets/destination-3.jpg" alt="destination" />
-          <div class="destination__details">
-            <p class="destination__title">Lauterbrunnen</p>
-            <p class="destination__subtitle">Switzerland</p>
+
+        <div class="property__card" data-type="sale new">
+          <div class="property__badge sale">للبيع</div>
+          <div class="property__featured new">🆕 جديد</div>
+          <div class="property__image">
+            <img src="assets/destination-3.jpg" alt="أرض - الزبير" />
+            <div class="property__overlay">
+              <button class="prop__action"><i class="ri-heart-line"></i></button>
+              <button class="prop__action"><i class="ri-share-line"></i></button>
+            </div>
+          </div>
+          <div class="property__details">
+            <div class="property__price">
+              <span class="price__amount">120,000,000</span>
+              <span class="price__currency">د.ع</span>
+            </div>
+            <h3 class="property__title">أرض سكنية في الزبير</h3>
+            <p class="property__location"><i class="ri-map-pin-2-line"></i> الزبير، البصرة</p>
+            <div class="property__specs">
+              <span><i class="ri-ruler-line"></i> 600 م²</span>
+              <span><i class="ri-road-map-line"></i> شارع رئيسي</span>
+              <span><i class="ri-file-paper-line"></i> وثائق كاملة</span>
+            </div>
+            <div class="property__footer">
+              <div class="agent__info">
+                <div class="agent__avatar">ز</div>
+                <span>مكتب الزبير</span>
+              </div>
+              <button class="btn btn--sm">تفاصيل</button>
+            </div>
           </div>
         </div>
-        <div class="destination__card">
-          <img src="assets/destination-4.jpg" alt="destination" />
-          <div class="destination__details">
-            <p class="destination__title">Zhangjiajie</p>
-            <p class="destination__subtitle">China</p>
+
+        <div class="property__card" data-type="rent">
+          <div class="property__badge rent">للإيجار</div>
+          <div class="property__image">
+            <img src="assets/destination-4.jpg" alt="محل تجاري - المعقل" />
+            <div class="property__overlay">
+              <button class="prop__action"><i class="ri-heart-line"></i></button>
+              <button class="prop__action"><i class="ri-share-line"></i></button>
+            </div>
+          </div>
+          <div class="property__details">
+            <div class="property__price">
+              <span class="price__amount">2,000,000</span>
+              <span class="price__currency">د.ع / شهر</span>
+            </div>
+            <h3 class="property__title">محل تجاري في المعقل</h3>
+            <p class="property__location"><i class="ri-map-pin-2-line"></i> المعقل، البصرة</p>
+            <div class="property__specs">
+              <span><i class="ri-store-2-line"></i> تجاري</span>
+              <span><i class="ri-ruler-line"></i> 80 م²</span>
+              <span><i class="ri-road-map-line"></i> شارع تجاري</span>
+            </div>
+            <div class="property__footer">
+              <div class="agent__info">
+                <div class="agent__avatar">ب</div>
+                <span>مكتب البصرة</span>
+              </div>
+              <button class="btn btn--sm">تفاصيل</button>
+            </div>
           </div>
         </div>
+
+        <div class="property__card" data-type="sale">
+          <div class="property__badge sale">للبيع</div>
+          <div class="property__image">
+            <img src="assets/gallery-1.jpg" alt="بيت - الحيانية" />
+            <div class="property__overlay">
+              <button class="prop__action"><i class="ri-heart-line"></i></button>
+              <button class="prop__action"><i class="ri-share-line"></i></button>
+            </div>
+          </div>
+          <div class="property__details">
+            <div class="property__price">
+              <span class="price__amount">200,000,000</span>
+              <span class="price__currency">د.ع</span>
+            </div>
+            <h3 class="property__title">بيت واسع في الحيانية</h3>
+            <p class="property__location"><i class="ri-map-pin-2-line"></i> الحيانية، البصرة</p>
+            <div class="property__specs">
+              <span><i class="ri-hotel-bed-line"></i> 4 غرف</span>
+              <span><i class="ri-drop-line"></i> 2 حمامات</span>
+              <span><i class="ri-ruler-line"></i> 300 م²</span>
+            </div>
+            <div class="property__footer">
+              <div class="agent__info">
+                <div class="agent__avatar">ح</div>
+                <span>مكتب الحيانية</span>
+              </div>
+              <button class="btn btn--sm">تفاصيل</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="property__card" data-type="rent new">
+          <div class="property__badge rent">للإيجار</div>
+          <div class="property__featured new">🆕 جديد</div>
+          <div class="property__image">
+            <img src="assets/gallery-2.jpg" alt="مكتب - القبلة" />
+            <div class="property__overlay">
+              <button class="prop__action"><i class="ri-heart-line"></i></button>
+              <button class="prop__action"><i class="ri-share-line"></i></button>
+            </div>
+          </div>
+          <div class="property__details">
+            <div class="property__price">
+              <span class="price__amount">3,500,000</span>
+              <span class="price__currency">د.ع / شهر</span>
+            </div>
+            <h3 class="property__title">مكتب فاخر في القبلة</h3>
+            <p class="property__location"><i class="ri-map-pin-2-line"></i> القبلة، البصرة</p>
+            <div class="property__specs">
+              <span><i class="ri-building-line"></i> طابق 5</span>
+              <span><i class="ri-ruler-line"></i> 120 م²</span>
+              <span><i class="ri-parking-box-line"></i> موقف سيارات</span>
+            </div>
+            <div class="property__footer">
+              <div class="agent__info">
+                <div class="agent__avatar">ق</div>
+                <span>مكتب القبلة</span>
+              </div>
+              <button class="btn btn--sm">تفاصيل</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="view__all">
+        <button class="btn btn--large">عرض جميع العقارات <i class="ri-arrow-left-line"></i></button>
       </div>
     </section>
 
-    <section class="trip">
-      <div class="section__container trip__container">
-        <h2 class="section__title">Best trip package</h2>
-        <p class="section__subtitle">
-          Explore your suitable and dream places around the world. Here you can
-          find your right destination.
-        </p>
-        <div class="trip__grid">
-          <div class="trip__card">
-            <img src="assets/trip-1.jpg" alt="trip" />
-            <div class="trip__details">
-              <p>Wasserwerk Frelberg, Germany</p>
-              <div class="rating"><i class="ri-star-fill"></i> 4.2</div>
-              <div class="booking__price">
-                <div class="price"><span>From</span> $300</div>
-                <button class="book__now">Book Now</button>
-              </div>
-            </div>
-          </div>
-          <div class="trip__card">
-            <img src="assets/trip-2.jpg" alt="trip" />
-            <div class="trip__details">
-              <p>Patagonia, Argentina and Chile</p>
-              <div class="rating"><i class="ri-star-fill"></i> 4.5</div>
-              <div class="booking__price">
-                <div class="price"><span>From</span> $450</div>
-                <button class="book__now">Book Now</button>
-              </div>
-            </div>
-          </div>
-          <div class="trip__card">
-            <img src="assets/trip-3.jpg" alt="trip" />
-            <div class="trip__details">
-              <p>The Dolomites, Italy</p>
-              <div class="rating"><i class="ri-star-fill"></i> 4.7</div>
-              <div class="booking__price">
-                <div class="price"><span>From</span> $400</div>
-                <button class="book__now">Book Now</button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="view__all">
-          <button class="btn">View All</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="gallary">
-      <div class="section__container gallary__container">
-        <div class="image__gallary">
-          <div class="gallary__col">
-            <img src="assets/gallery-1.jpg" alt="gallary" />
-          </div>
-          <div class="gallary__col">
-            <img src="assets/gallery-2.jpg" alt="gallary" />
-            <img src="assets/gallery-3.jpg" alt="gallary" />
-          </div>
-        </div>
-        <div class="gallary__content">
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how__section">
+      <div class="section__container">
+        <div class="section__header center">
           <div>
-            <h2 class="section__title">
-              Our trip gallary that will inspire you
-            </h2>
+            <p class="section__tag">⚡ كيف يعمل</p>
+            <h2 class="section__title">ثلاث خطوات بسيطة للوصول لعقارك</h2>
             <p class="section__subtitle">
-              Explore your suitable and dream places around the world. Here you
-              can find your right destination.
+              منصتنا مصممة لتجعل تجربتك العقارية سهلة وسريعة وموثوقة
             </p>
-            <button class="btn">View All</button>
+          </div>
+        </div>
+        <div class="steps__grid">
+          <div class="step__card">
+            <div class="step__number">01</div>
+            <div class="step__icon"><i class="ri-search-2-line"></i></div>
+            <h3>ابحث عن عقارك</h3>
+            <p>استخدم محرك البحث الذكي للعثور على العقار المناسب حسب المنطقة والنوع والسعر</p>
+          </div>
+          <div class="step__connector"><i class="ri-arrow-left-line"></i></div>
+          <div class="step__card">
+            <div class="step__number">02</div>
+            <div class="step__icon"><i class="ri-phone-line"></i></div>
+            <h3>تواصل مع المكتب</h3>
+            <p>تواصل مباشرة مع المكتب العقاري أو صاحب العقار عبر المنصة بشكل آمن وموثق</p>
+          </div>
+          <div class="step__connector"><i class="ri-arrow-left-line"></i></div>
+          <div class="step__card">
+            <div class="step__number">03</div>
+            <div class="step__icon"><i class="ri-key-2-line"></i></div>
+            <h3>أتمم الصفقة</h3>
+            <p>أكمل إجراءات البيع أو الإيجار بضمان كامل من المنصة مع توثيق رسمي للعقد</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="services__section">
+      <div class="section__container">
+        <div class="section__header center">
+          <div>
+            <p class="section__tag">🔧 خدماتنا</p>
+            <h2 class="section__title">خدمات متكاملة لكل احتياجاتك العقارية</h2>
+            <p class="section__subtitle">
+              نوفر منظومة متكاملة من الخدمات لدعم رحلتك العقارية من البداية للنهاية
+            </p>
+          </div>
+        </div>
+        <div class="services__grid">
+          <div class="service__card">
+            <div class="service__icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+              <i class="ri-home-smile-line"></i>
+            </div>
+            <h3>بيع وشراء العقارات</h3>
+            <p>نربطك بأفضل المكاتب العقارية في البصرة لإتمام صفقات البيع والشراء بأعلى كفاءة</p>
+            <div class="service__commission">عمولة: 1.5% فقط</div>
+          </div>
+          <div class="service__card">
+            <div class="service__icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+              <i class="ri-building-4-line"></i>
+            </div>
+            <h3>إيجار العقارات</h3>
+            <p>ابحث عن شقتك أو محلك أو مكتبك المثالي بأسعار تنافسية وعقود موثقة</p>
+            <div class="service__commission">عمولة: نصف شهر إيجار</div>
+          </div>
+          <div class="service__card">
+            <div class="service__icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+              <i class="ri-tools-line"></i>
+            </div>
+            <h3>خدمات الصيانة</h3>
+            <p>شبكة من مزودي خدمات الصيانة المعتمدين: كهرباء، سباكة، تكييف، دهانات وأكثر</p>
+            <div class="service__commission">عمولة: 10% من قيمة الخدمة</div>
+          </div>
+          <div class="service__card">
+            <div class="service__icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+              <i class="ri-file-list-3-line"></i>
+            </div>
+            <h3>التقييم العقاري</h3>
+            <p>خبراء معتمدون لتقييم عقارك بدقة وفق معايير السوق المحلي في البصرة</p>
+            <div class="service__commission">رسوم ثابتة: 150,000 د.ع</div>
+          </div>
+          <div class="service__card">
+            <div class="service__icon" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+              <i class="ri-bank-line"></i>
+            </div>
+            <h3>الاستشارات القانونية</h3>
+            <p>محامون ومستشارون قانونيون متخصصون في العقارات لضمان سلامة معاملاتك</p>
+            <div class="service__commission">استشارة مجانية أولى</div>
+          </div>
+          <div class="service__card">
+            <div class="service__icon" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb);">
+              <i class="ri-camera-3-line"></i>
+            </div>
+            <h3>التصوير العقاري</h3>
+            <p>مصورون محترفون لتصوير عقارك بأعلى جودة وزيادة فرص البيع والإيجار</p>
+            <div class="service__commission">من 75,000 د.ع</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REAL ESTATE OFFICES ===== -->
+    <section id="offices" class="section__container">
+      <div class="section__header">
+        <div>
+          <p class="section__tag">🏢 المكاتب العقارية</p>
+          <h2 class="section__title">أفضل المكاتب العقارية في البصرة</h2>
+          <p class="section__subtitle">
+            شركاؤنا من المكاتب العقارية المعتمدة والموثوقة في جميع أحياء البصرة
+          </p>
+        </div>
+        <button class="btn btn--outline">عرض جميع المكاتب</button>
+      </div>
+      <div class="offices__grid">
+        <div class="office__card">
+          <div class="office__header">
+            <div class="office__logo">م</div>
+            <div class="office__rating">
+              <i class="ri-star-fill"></i>
+              <span>4.9</span>
+              <span class="review__count">(127 تقييم)</span>
+            </div>
+          </div>
+          <h3 class="office__name">مكتب المثنى العقاري</h3>
+          <p class="office__location"><i class="ri-map-pin-line"></i> العشار، البصرة</p>
+          <div class="office__stats">
+            <div><span>245</span> عقار</div>
+            <div><span>12</span> سنة خبرة</div>
+            <div><span>98%</span> رضا</div>
+          </div>
+          <div class="office__specialties">
+            <span class="specialty">فلل</span>
+            <span class="specialty">شقق</span>
+            <span class="specialty">أراضي</span>
+          </div>
+          <button class="btn btn--full">تواصل مع المكتب</button>
+        </div>
+
+        <div class="office__card featured__office">
+          <div class="office__crown">👑 الأكثر تقييماً</div>
+          <div class="office__header">
+            <div class="office__logo gold">ع</div>
+            <div class="office__rating">
+              <i class="ri-star-fill"></i>
+              <span>5.0</span>
+              <span class="review__count">(203 تقييم)</span>
+            </div>
+          </div>
+          <h3 class="office__name">مكتب العراق للعقارات</h3>
+          <p class="office__location"><i class="ri-map-pin-line"></i> الجزائر، البصرة</p>
+          <div class="office__stats">
+            <div><span>380</span> عقار</div>
+            <div><span>18</span> سنة خبرة</div>
+            <div><span>100%</span> رضا</div>
+          </div>
+          <div class="office__specialties">
+            <span class="specialty">تجاري</span>
+            <span class="specialty">سكني</span>
+            <span class="specialty">استثماري</span>
+          </div>
+          <button class="btn btn--full">تواصل مع المكتب</button>
+        </div>
+
+        <div class="office__card">
+          <div class="office__header">
+            <div class="office__logo">ز</div>
+            <div class="office__rating">
+              <i class="ri-star-fill"></i>
+              <span>4.7</span>
+              <span class="review__count">(89 تقييم)</span>
+            </div>
+          </div>
+          <h3 class="office__name">مكتب الزبير العقاري</h3>
+          <p class="office__location"><i class="ri-map-pin-line"></i> الزبير، البصرة</p>
+          <div class="office__stats">
+            <div><span>156</span> عقار</div>
+            <div><span>8</span> سنة خبرة</div>
+            <div><span>96%</span> رضا</div>
+          </div>
+          <div class="office__specialties">
+            <span class="specialty">أراضي</span>
+            <span class="specialty">مستودعات</span>
+            <span class="specialty">صناعي</span>
+          </div>
+          <button class="btn btn--full">تواصل مع المكتب</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GROWTH PLAN SECTION ===== -->
+    <section id="growth" class="growth__section">
+      <div class="section__container">
+        <div class="section__header center">
+          <div>
+            <p class="section__tag">🚀 خطة النمو</p>
+            <h2 class="section__title">استراتيجيتنا للهيمنة على سوق البصرة العقاري</h2>
+            <p class="section__subtitle">
+              خارطة طريق واضحة لبناء المنصة العقارية الأولى والأقوى في البصرة والعراق
+            </p>
+          </div>
+        </div>
+
+        <div class="growth__phases">
+
+          <div class="phase__card phase--1">
+            <div class="phase__header">
+              <div class="phase__icon">🌱</div>
+              <div>
+                <div class="phase__label">المرحلة الأولى</div>
+                <h3>الإطلاق والاختراق</h3>
+                <div class="phase__timeline">الأشهر 1-6</div>
+              </div>
+            </div>
+            <ul class="phase__goals">
+              <li><i class="ri-checkbox-circle-fill"></i> تسجيل 50 مكتب عقاري معتمد</li>
+              <li><i class="ri-checkbox-circle-fill"></i> إدراج 500 عقار في المنصة</li>
+              <li><i class="ri-checkbox-circle-fill"></i> الوصول لـ 1000 مستخدم نشط</li>
+              <li><i class="ri-checkbox-circle-fill"></i> إطلاق تطبيق الجوال (iOS & Android)</li>
+              <li><i class="ri-checkbox-circle-fill"></i> حملة تسويقية في وسائل التواصل الاجتماعي</li>
+              <li><i class="ri-checkbox-circle-fill"></i> شراكات مع 20 مزود خدمة</li>
+            </ul>
+            <div class="phase__kpi">
+              <div class="kpi">
+                <span class="kpi__value">50K</span>
+                <span class="kpi__label">دولار إيرادات مستهدفة</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="phase__card phase--2">
+            <div class="phase__header">
+              <div class="phase__icon">📈</div>
+              <div>
+                <div class="phase__label">المرحلة الثانية</div>
+                <h3>النمو والتوسع</h3>
+                <div class="phase__timeline">الأشهر 7-18</div>
+              </div>
+            </div>
+            <ul class="phase__goals">
+              <li><i class="ri-checkbox-circle-fill"></i> 200 مكتب عقاري على المنصة</li>
+              <li><i class="ri-checkbox-circle-fill"></i> 5000 عقار مدرج</li>
+              <li><i class="ri-checkbox-circle-fill"></i> 15,000 مستخدم نشط شهرياً</li>
+              <li><i class="ri-checkbox-circle-fill"></i> إطلاق نظام الذكاء الاصطناعي للتقييم</li>
+              <li><i class="ri-checkbox-circle-fill"></i> التوسع لمحافظات جنوب العراق</li>
+              <li><i class="ri-checkbox-circle-fill"></i> برنامج ولاء للمستخدمين</li>
+            </ul>
+            <div class="phase__kpi">
+              <div class="kpi">
+                <span class="kpi__value">300K</span>
+                <span class="kpi__label">دولار إيرادات مستهدفة</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="phase__card phase--3">
+            <div class="phase__header">
+              <div class="phase__icon">🏆</div>
+              <div>
+                <div class="phase__label">المرحلة الثالثة</div>
+                <h3>الهيمنة والقيادة</h3>
+                <div class="phase__timeline">الأشهر 19-36</div>
+              </div>
+            </div>
+            <ul class="phase__goals">
+              <li><i class="ri-checkbox-circle-fill"></i> الريادة في سوق البصرة بحصة 60%+</li>
+              <li><i class="ri-checkbox-circle-fill"></i> 20,000+ عقار مدرج</li>
+              <li><i class="ri-checkbox-circle-fill"></i> 100,000 مستخدم نشط</li>
+              <li><i class="ri-checkbox-circle-fill"></i> التوسع لبغداد والمحافظات الكبرى</li>
+              <li><i class="ri-checkbox-circle-fill"></i> جولة استثمارية Series A</li>
+              <li><i class="ri-checkbox-circle-fill"></i> خدمات التمويل العقاري</li>
+            </ul>
+            <div class="phase__kpi">
+              <div class="kpi">
+                <span class="kpi__value">2M+</span>
+                <span class="kpi__label">دولار إيرادات مستهدفة</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Revenue Model -->
+        <div class="revenue__model">
+          <h3 class="revenue__title">💰 نموذج الإيرادات</h3>
+          <div class="revenue__grid">
+            <div class="revenue__item">
+              <div class="revenue__icon"><i class="ri-percent-line"></i></div>
+              <h4>عمولة البيع</h4>
+              <p>1.5% من قيمة كل صفقة بيع عقار</p>
+              <div class="revenue__bar"><div class="revenue__fill" style="width: 40%">40%</div></div>
+            </div>
+            <div class="revenue__item">
+              <div class="revenue__icon"><i class="ri-home-gear-line"></i></div>
+              <h4>عمولة الإيجار</h4>
+              <p>نصف شهر إيجار لكل عقد إيجار</p>
+              <div class="revenue__bar"><div class="revenue__fill" style="width: 30%">30%</div></div>
+            </div>
+            <div class="revenue__item">
+              <div class="revenue__icon"><i class="ri-tools-fill"></i></div>
+              <h4>عمولة الخدمات</h4>
+              <p>10% من قيمة كل خدمة مقدمة</p>
+              <div class="revenue__bar"><div class="revenue__fill" style="width: 20%">20%</div></div>
+            </div>
+            <div class="revenue__item">
+              <div class="revenue__icon"><i class="ri-vip-crown-line"></i></div>
+              <h4>اشتراكات المكاتب</h4>
+              <p>باقات شهرية وسنوية للمكاتب العقارية</p>
+              <div class="revenue__bar"><div class="revenue__fill" style="width: 10%">10%</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials__section">
+      <div class="section__container">
+        <div class="section__header center">
+          <div>
+            <p class="section__tag">⭐ آراء عملائنا</p>
+            <h2 class="section__title">ماذا يقول عملاؤنا</h2>
+          </div>
+        </div>
+        <div class="testimonials__grid">
+          <div class="testimonial__card">
+            <div class="testimonial__stars">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <p class="testimonial__text">"وجدت شقتي المثالية في الجزائر خلال أسبوع واحد فقط! المنصة سهلة الاستخدام والمكاتب محترفة جداً. أنصح الجميع بها."</p>
+            <div class="testimonial__author">
+              <div class="author__avatar">أ</div>
+              <div>
+                <div class="author__name">أحمد الكعبي</div>
+                <div class="author__role">مستأجر - الجزائر</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial__card featured__testimonial">
+            <div class="testimonial__stars">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <p class="testimonial__text">"بعت فيلتي في العشار بأفضل سعر في السوق. الفريق محترف والعملية كانت شفافة 100%. هذه المنصة غيّرت طريقة التعامل العقاري في البصرة."</p>
+            <div class="testimonial__author">
+              <div class="author__avatar">م</div>
+              <div>
+                <div class="author__name">محمد الزبيدي</div>
+                <div class="author__role">بائع عقار - العشار</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial__card">
+            <div class="testimonial__stars">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-half-fill"></i>
+            </div>
+            <p class="testimonial__text">"كمكتب عقاري، انضمامنا للمنصة ضاعف عدد عملائنا ثلاث مرات. الأدوات الرقمية ممتازة وفريق الدعم متجاوب دائماً."</p>
+            <div class="testimonial__author">
+              <div class="author__avatar">ف</div>
+              <div>
+                <div class="author__name">فاطمة الحسيني</div>
+                <div class="author__role">مديرة مكتب عقاري - المعقل</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta__section">
+      <div class="section__container cta__container">
+        <div class="cta__content">
+          <h2>هل أنت مالك عقار أو مكتب عقاري؟</h2>
+          <p>انضم إلى أكبر منصة عقارية في البصرة وابدأ في الوصول لآلاف العملاء المحتملين اليوم</p>
+          <div class="cta__buttons">
+            <button class="btn btn--white" onclick="openModal('registerModal')">
+              <i class="ri-user-add-line"></i> سجّل عقارك مجاناً
+            </button>
+            <button class="btn btn--outline-white" onclick="openModal('officeModal')">
+              <i class="ri-building-line"></i> انضم كمكتب عقاري
+            </button>
+          </div>
+        </div>
+        <div class="cta__image">
+          <img src="assets/gallery-3.jpg" alt="انضم لعقاري البصرة" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NEWSLETTER ===== -->
     <section class="subscribe">
       <div class="section__container subscribe__container">
         <div class="subscribe__content">
-          <h2 class="section__title">Subscribe to get special prize</h2>
+          <h2 class="section__title">اشترك في نشرتنا العقارية</h2>
           <p class="section__subtitle">
-            Explore your suitable and dream places around the world. Here you
-            can find your right destination.
+            احصل على أحدث العقارات والأسعار وأخبار السوق العقاري في البصرة مباشرة لبريدك
           </p>
         </div>
         <div class="subscribe__form">
-          <form>
-            <input type="email" placeholder="Your email here" />
-            <button class="btn" type="submit">Send</button>
+          <form onsubmit="handleSubscribe(event)">
+            <input type="email" placeholder="بريدك الإلكتروني" />
+            <button class="btn" type="submit">اشترك الآن</button>
           </form>
         </div>
       </div>
     </section>
 
+    <!-- ===== FOOTER ===== -->
     <footer class="footer">
       <div class="section__container footer__container">
-        <div class="footer__col">
-          <h3>Booking me<span>.</span></h3>
-          <p>
-            Explore your suitable and dream places around the world. Here you
-            can find your right destination.
-          </p>
+        <div class="footer__col footer__brand">
+          <h3>عقاري<span>.</span>بصرة</h3>
+          <p>المنصة العقارية الأولى في البصرة، العراق. نربط أصحاب العقارات بالمكاتب العقارية ومزودي الخدمات في منظومة رقمية متكاملة.</p>
+          <div class="social__links">
+            <a href="#" class="social__link"><i class="ri-facebook-fill"></i></a>
+            <a href="#" class="social__link"><i class="ri-instagram-line"></i></a>
+            <a href="#" class="social__link"><i class="ri-twitter-x-line"></i></a>
+            <a href="#" class="social__link"><i class="ri-whatsapp-line"></i></a>
+            <a href="#" class="social__link"><i class="ri-youtube-line"></i></a>
+          </div>
         </div>
         <div class="footer__col">
-          <h4>Support</h4>
-          <p>FAQs</p>
-          <p>Terms & Conditions</p>
-          <p>Privacy Policy</p>
-          <p>Contact Us</p>
+          <h4>روابط سريعة</h4>
+          <p><a href="#home">الرئيسية</a></p>
+          <p><a href="#properties">العقارات</a></p>
+          <p><a href="#services">الخدمات</a></p>
+          <p><a href="#offices">المكاتب العقارية</a></p>
+          <p><a href="#growth">خطة النمو</a></p>
         </div>
         <div class="footer__col">
-          <h4>Address</h4>
-          <p>
-            <span>Address:</span> Iraq, AlBasrah
-          
-          </p>
-          <p><span>Email:</span> zainalabden@gmail.com</p>
-          <p><span>Phone:</span> 0096407708092891</p>
+          <h4>الدعم</h4>
+          <p>الأسئلة الشائعة</p>
+          <p>الشروط والأحكام</p>
+          <p>سياسة الخصوصية</p>
+          <p>سياسة العمولات</p>
+          <p>تواصل معنا</p>
+        </div>
+        <div class="footer__col">
+          <h4>تواصل معنا</h4>
+          <p><i class="ri-map-pin-line"></i> البصرة، العراق - العشار</p>
+          <p><i class="ri-mail-line"></i> info@aqari-basra.iq</p>
+          <p><i class="ri-phone-line"></i> 07708092891+</p>
+          <p><i class="ri-whatsapp-line"></i> واتساب: 07708092891</p>
+          <div class="app__badges">
+            <div class="app__badge"><i class="ri-apple-line"></i> App Store</div>
+            <div class="app__badge"><i class="ri-google-play-line"></i> Google Play</div>
+          </div>
         </div>
       </div>
       <div class="footer__bar">
-        Copyright © 2023 Zian Alabden co. All rights reserved.
+        <span>© 2024 عقاري البصرة. جميع الحقوق محفوظة.</span>
+        <span>صُنع بـ ❤️ في البصرة، العراق</span>
       </div>
     </footer>
+
+    <!-- ===== MODALS ===== -->
+    <div id="loginModal" class="modal" onclick="closeModalOutside(event, 'loginModal')">
+      <div class="modal__content">
+        <button class="modal__close" onclick="closeModal('loginModal')"><i class="ri-close-line"></i></button>
+        <h2>تسجيل الدخول</h2>
+        <p>مرحباً بعودتك إلى عقاري البصرة</p>
+        <form class="modal__form" onsubmit="handleLogin(event)">
+          <div class="form__group">
+            <label>رقم الهاتف أو البريد الإلكتروني</label>
+            <input type="text" placeholder="07xxxxxxxxx" />
+          </div>
+          <div class="form__group">
+            <label>كلمة المرور</label>
+            <input type="password" placeholder="••••••••" />
+          </div>
+          <button class="btn btn--full" type="submit">دخول</button>
+          <p class="modal__switch">ليس لديك حساب؟ <a href="#" onclick="switchModal('loginModal', 'registerModal')">سجّل الآن</a></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="registerModal" class="modal" onclick="closeModalOutside(event, 'registerModal')">
+      <div class="modal__content">
+        <button class="modal__close" onclick="closeModal('registerModal')"><i class="ri-close-line"></i></button>
+        <h2>إنشاء حساب جديد</h2>
+        <p>انضم لأكبر منصة عقارية في البصرة</p>
+        <form class="modal__form" onsubmit="handleRegister(event)">
+          <div class="form__row">
+            <div class="form__group">
+              <label>الاسم الأول</label>
+              <input type="text" placeholder="محمد" />
+            </div>
+            <div class="form__group">
+              <label>اسم العائلة</label>
+              <input type="text" placeholder="الكعبي" />
+            </div>
+          </div>
+          <div class="form__group">
+            <label>رقم الهاتف</label>
+            <input type="tel" placeholder="07xxxxxxxxx" />
+          </div>
+          <div class="form__group">
+            <label>نوع الحساب</label>
+            <select>
+              <option>مالك عقار</option>
+              <option>مستأجر / مشتري</option>
+              <option>مكتب عقاري</option>
+              <option>مزود خدمة</option>
+            </select>
+          </div>
+          <div class="form__group">
+            <label>كلمة المرور</label>
+            <input type="password" placeholder="••••••••" />
+          </div>
+          <button class="btn btn--full" type="submit">إنشاء الحساب</button>
+          <p class="modal__switch">لديك حساب؟ <a href="#" onclick="switchModal('registerModal', 'loginModal')">سجّل الدخول</a></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="officeModal" class="modal" onclick="closeModalOutside(event, 'officeModal')">
+      <div class="modal__content">
+        <button class="modal__close" onclick="closeModal('officeModal')"><i class="ri-close-line"></i></button>
+        <h2>انضم كمكتب عقاري</h2>
+        <p>وسّع نطاق عملك مع عقاري البصرة</p>
+        <form class="modal__form" onsubmit="handleOfficeRegister(event)">
+          <div class="form__group">
+            <label>اسم المكتب</label>
+            <input type="text" placeholder="مكتب ..." />
+          </div>
+          <div class="form__group">
+            <label>المنطقة</label>
+            <select>
+              <option>العشار</option>
+              <option>الجزائر</option>
+              <option>المعقل</option>
+              <option>الزبير</option>
+              <option>أبو الخصيب</option>
+              <option>الحيانية</option>
+            </select>
+          </div>
+          <div class="form__group">
+            <label>رقم الهاتف</label>
+            <input type="tel" placeholder="07xxxxxxxxx" />
+          </div>
+          <div class="form__group">
+            <label>سنوات الخبرة</label>
+            <input type="number" placeholder="5" min="0" />
+          </div>
+          <button class="btn btn--full" type="submit">تقديم الطلب</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/9647708092891" class="whatsapp__float" target="_blank">
+      <i class="ri-whatsapp-line"></i>
+      <span>تواصل معنا</span>
+    </a>
+
+    <!-- Back to Top -->
+    <button class="back__top" id="backTop" onclick="scrollToTop()">
+      <i class="ri-arrow-up-line"></i>
+    </button>
+
+    <script src="app.js"></script>
   </body>
 </html>
